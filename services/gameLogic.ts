@@ -100,6 +100,9 @@ export const shuffleGrid = (size: number): { tiles: number[], emptyIndex: number
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
 
+  // 4. Never hand out a board that is already solved (on 2x2 that is one deal in twelve)
+  if (checkWin(tiles)) return shuffleGrid(size);
+
   const emptyIndex = tiles.indexOf(emptyValue);
   return { tiles, emptyIndex };
 };
